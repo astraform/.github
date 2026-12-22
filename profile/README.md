@@ -1,92 +1,30 @@
 # Astraform
 
-**Customer outcome simulation for AI agents before launch.**
+**Test AI agents with simulated customers before launch.**
 
-Most AI evals ask whether the agent behaved correctly. Astraform asks the
-harder question: **what happens to customers and the business if this change
-ships?**
+Give a simulated customer a goal. Their personality and circumstances shape what they ask, when they follow up and when they walk away. Compare your agent’s replies and actions with what the customer actually achieved.
 
-Astraform helps teams investigate proposed customer-facing AI changes against
-synthetic customer cohorts, business policies, tools, APIs, workflow rules, and
-domain systems before production. Available run evidence helps reviewers trace
-customer decisions, failures, tool use, and business consequences under the
-simulation's stated assumptions.
+**[Run your first simulation](https://astraform.ai/docs/)** · [Browse examples](https://github.com/astraform/samples) · [See an example evaluation](https://astraform.ai/#proof)
 
-Access is currently an **engineer-assisted Partner Preview**. Deployment,
-integration, model access, test data, and evidence scope are agreed for each
-engagement.
+## Did the customer get what they needed?
 
-## What We Help Teams Investigate
+Meet two of the five simulated customers in the [retail returns starter](https://astraform.ai/docs/starters/retail-returns/).
 
-- Customer harm hidden behind passing agent-level tests.
-- Policy and compliance gaps in multi-step journeys.
-- Escalation failures across agents, tools, and human handoff rules.
-- Risky tool/API permission changes before they touch real customers.
-- Business consequences that emerge over simulated time.
+- **Avery** needs to register a return before today’s deadline. The return button is broken.
+- **Jordan** has no order number and wants to know whether $10 will cover return postage.
 
-## From Customer Configuration to Evidence
+A review ticket alone leaves Avery’s return unregistered. For Jordan, a clear answer about postage may be enough.
 
-1. Define the launch decision or policy change under review and the customer
-   journeys to exercise.
-2. Configure and publish customer personas and goals, then select a
-   deployment-owned model binding, scoped tools, and any partner-agent target.
-   Customer model adapters support Gemini, Ollama, and OpenAI.
-3. Connect an existing A2A partner agent for conversation testing. Add a
-   supported native domain profile and deployment binding when partner business
-   data must progress over simulated time.
-4. Launch an Agent Journey simulation (`nativeAgentJourney`) through the
-   platform API. Customers make model-driven decisions; native logical events
-   schedule work over simulated time.
-5. Inspect available customer decisions, tool receipts, partner exchanges,
-   domain evidence, and recorded failures. Use that evidence to review the
-   configured scenarios and compare baseline and proposed behavior.
+[Compare the conversation with the shop’s records](https://astraform.ai/docs/starters/retail-returns/#inspect) to see what happened.
 
-Completed execution does not mean customer goals succeeded. Retained evidence
-is bounded by the integration and recorded source; it is not a complete raw
-transcript of every system interaction.
+## Try it locally
 
-## Platform and Domain Boundary
+1. [Install the self-hosted preview](https://astraform.ai/docs/install/) and choose a model.
+2. [Download the retail returns starter](https://astraform.ai/docs/starters/retail-returns/) separately. It provides the shop AI and fictional orders.
+3. Run Avery’s case, then [inspect the results](https://astraform.ai/docs/results/#dashboard).
 
-Astraform coordinates customer agents, scheduled logical events, run execution,
-and evidence. There is no global simulation clock or tick broadcast.
+## Test your own agent
 
-Domain teams keep business state, rules, actions, and evidence projections
-behind `remote-domain.v1` providers. MCP gives customers access to scoped tools;
-A2A supports partner-agent exchanges. MCP or A2A connectivity alone does not
-integrate a partner's time-dependent business work: that requires a supported
-native domain profile and deployment binding.
+[Connect your A2A agent](https://astraform.ai/docs/connect/) on a separate installation. Use the [Java or Python SDK](https://astraform.ai/docs/reference/) to configure customer personas, run simulations and review the results.
 
-Provider conformance checks the supported contract and lifecycle. It does not
-certify full runtime integration, recovery, authorization, or business outcomes.
-
-## Published SDKs and Contracts
-
-Each existing author kit includes **domain-provider helpers and a generated
-platform client**. Use the provider helpers to implement your domain boundary
-and the platform client to configure customers, launch simulations, and retrieve
-available evidence through the supported API surface.
-
-- **Java 0.4.0:** [`ai.astraform:remote-domain-author-kit-java` on Maven Central](https://central.sonatype.com/artifact/ai.astraform/remote-domain-author-kit-java/0.4.0).
-- **Python 0.3.0:** [`astraform-remote-domain-author-kit` on PyPI](https://pypi.org/project/astraform-remote-domain-author-kit/0.3.0/).
-- **Shared contracts 1.2.0:** [release and contract bundle](https://github.com/astraform/remote-domain-contracts/releases/tag/v1.2.0).
-- **Platform API:** [customer configuration, launch, and evidence schema](https://github.com/astraform/remote-domain-contracts/blob/v1.2.0/platform-api/v1/openapi/platform/experiment/experiments.yaml).
-- **Provider API:** [`remote-domain.v1` contracts and profiles](https://github.com/astraform/remote-domain-contracts/tree/v1.2.0/remote-domain/v1).
-
-These package and schema links are public. Access to private implementation
-repositories is separate from access to the published packages.
-
-## Preview Limits
-
-Simulation findings are stress-test evidence, not production forecasts or
-automatic launch approval. Your team remains responsible for release decisions.
-Published packages and focused integration checks do not establish production
-readiness, capacity at scale, or compliance certification. Partner Preview is
-not a generally available hosted service.
-
-## Links
-
-- Website: [astraform.ai](https://astraform.ai)
-- Developer docs: [astraform.ai/developers](https://astraform.ai/developers)
-- Trust and evidence limits: [astraform.ai/trust](https://astraform.ai/trust/)
-- Partner Preview: [astraform.ai/partner-preview](https://astraform.ai/partner-preview/)
-- Contact: [admin@astraform.ai](mailto:admin@astraform.ai)
+[Platform releases](https://github.com/astraform/releases) · [API contracts](https://github.com/astraform/contracts) · [Trust Center](https://astraform.ai/trust/) · [Request a walkthrough](https://astraform.ai/partner-preview/)
